@@ -41,6 +41,8 @@ static bool custom_SDL_InitSubSystem_Func(SDL_InitFlags flags) {
     // This is the normal for the launcher, the default in SDL is false.
     SET_DLSYM_PTR(dlopen("libSDL3.so", RTLD_NOLOAD), SDL_SetHint);
     if (SDL_SetHint_p) SDL_SetHint_p("SDL_RETURN_KEY_HIDES_IME", "true");
+    const char *libgl_es = getenv("LIBGL_ES");
+    if (SDL_SetHint_p && libgl_es) SDL_SetHint_p("SDL_ANDROID_FORCE_GLES_CONTEXT", libgl_es);
     // FIXME: MobileGlues has issues with passing in the proper EGL params to make this work
     const char *egl = getenv("POJAVEXEC_EGL");
     if (egl && strcmp(egl, "libmobileglues.so") == 0) {
